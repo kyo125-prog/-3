@@ -1,11 +1,11 @@
-💝💝💝
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=10.0, user-scalable=yes" />
   <title>intal-art</title>
   <style>
-    /* Pure full-bleed black canvas matching the viral typographic portrait aesthetic */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -18,12 +18,11 @@
       background-color: #000000;
       color: #ffffff;
       overflow: hidden;
-      font-family: "Courier New", Courier, "Lucida Console", Monaco, monospace;
+      font-family: "Courier New", Courier, monospace;
       -webkit-font-smoothing: antialiased;
       user-select: none;
     }
 
-    /* Viewport stage supporting smooth deep zoom & pan */
     #stage {
       position: fixed;
       inset: 0;
@@ -42,7 +41,6 @@
       cursor: grabbing;
     }
 
-    /* Transform wrapper for razor-sharp GPU-accelerated zoom/pan */
     #artWrapper {
       transform-origin: center center;
       will-change: transform;
@@ -51,7 +49,6 @@
       justify-content: center;
     }
 
-    /* Ultra-high-resolution crisp typographic canvas */
     #artCanvas {
       display: block;
       background: #000000;
@@ -61,7 +58,6 @@
       height: auto;
     }
 
-    /* Floating bottom-right action dock */
     #floatingActions {
       position: fixed;
       bottom: 18px;
@@ -72,8 +68,7 @@
       gap: 10px;
     }
 
-    /* Prominent, sleek Download Picture pill button on the main screen */
-    #quickDownloadBtn {
+    #downloadBtn {
       height: 40px;
       padding: 0 16px;
       border-radius: 9999px;
@@ -90,27 +85,24 @@
       cursor: pointer;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
       backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.18s ease, background 0.2s ease;
     }
 
-    #quickDownloadBtn:hover {
+    #downloadBtn:hover {
       background: #ffffff;
       transform: translateY(-1px) scale(1.02);
-      box-shadow: 0 14px 36px rgba(255, 255, 255, 0.18);
     }
 
-    #quickDownloadBtn:active {
+    #downloadBtn:active {
       transform: scale(0.98);
     }
 
-    #quickDownloadBtn.saved {
+    #downloadBtn.saved {
       background: #10b981;
       border-color: #34d399;
       color: #ffffff;
     }
 
-    /* Discreet floating settings trigger button */
     #gearTrigger {
       width: 40px;
       height: 40px;
@@ -122,20 +114,14 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
-      transition: opacity 0.25s ease, transform 0.2s ease, background 0.2s ease, color 0.2s ease;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
     }
 
     #gearTrigger:hover,
     #gearTrigger.active {
       background: rgba(36, 36, 42, 0.96);
       color: #ffffff;
-      transform: scale(1.06);
     }
 
-    /* Minimalist floating control drawer (hidden by default so screen is 100% pure art) */
     #controlDrawer {
       position: fixed;
       bottom: 68px;
@@ -150,9 +136,6 @@
       color: #f4f4f5;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 12px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       display: none;
       flex-direction: column;
       gap: 12px;
@@ -169,7 +152,6 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       padding-bottom: 8px;
       font-weight: 600;
-      letter-spacing: 0.02em;
       color: #ffffff;
     }
 
@@ -243,7 +225,6 @@
       font-weight: 600;
       text-align: center;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .mode-pill:hover {
@@ -281,7 +262,6 @@
       font-weight: 600;
       text-align: center;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.1s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -300,10 +280,6 @@
       grid-column: span 2;
     }
 
-    button.ctrl-btn.primary:hover {
-      background: #e4e4e7;
-    }
-
     .hint-text {
       font-size: 10.5px;
       color: #71717a;
@@ -311,7 +287,6 @@
       line-height: 1.35;
     }
 
-    /* Subtle non-blocking toast notification */
     #toast {
       position: fixed;
       top: 16px;
@@ -334,14 +309,12 @@
       opacity: 1;
     }
 
-    /* Fallback Preview & Save Modal for sandboxed/restricted download environments */
     #saveModal {
       position: fixed;
       inset: 0;
       z-index: 80;
       background: rgba(0, 0, 0, 0.85);
       backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -391,14 +364,9 @@
       border-radius: 9999px;
       cursor: pointer;
       font-size: 15px;
-      line-height: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .save-modal-close:hover {
-      background: rgba(255, 255, 255, 0.18);
     }
 
     .save-preview-box {
@@ -465,17 +433,15 @@
   </style>
 </head>
 <body>
-  <!-- Full-screen pure black stage -->
   <main id="stage" aria-label="INTAL Typographic Portrait">
     <div id="artWrapper">
       <canvas id="artCanvas"></canvas>
     </div>
   </main>
 
-  <!-- Floating Bottom-Right Action Dock: Prominent Download Picture Button + Settings Gear -->
   <div id="floatingActions">
-    <button id="downloadBtn" type="button" title="Download Full-Resolution Portrait (PNG)" aria-label="Download Picture">
-      <svg id="quickDownloadIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <button id="downloadBtn" type="button" title="Download Full-Resolution Portrait (PNG)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
         <polyline points="7 10 12 15 17 10"></polyline>
         <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -483,15 +449,11 @@
       <span id="downloadBtnText">Download Picture</span>
     </button>
 
-    <button id="gearTrigger" type="button" title="Portrait Controls (or press H)" aria-label="Toggle Portrait Controls">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="3"></circle>
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-      </svg>
+    <button id="gearTrigger" type="button" title="Portrait Controls">
+      Settings
     </button>
   </div>
 
-  <!-- Minimalist collapsible studio drawer -->
   <aside id="controlDrawer" aria-label="Typography Controls">
     <div class="drawer-header">
       <span>INTAL Portrait Studio</span>
@@ -531,9 +493,7 @@
     </div>
 
     <div class="field">
-      <div class="field-row">
-        <span>Color Mode</span>
-      </div>
+      <div class="field-row"><span>Color Mode</span></div>
       <div class="mode-pills" id="colorModeGroup">
         <button type="button" class="mode-pill active" data-mode="mono">Monochrome</button>
         <button type="button" class="mode-pill" data-mode="sepia">Warm Sepia</button>
@@ -556,21 +516,20 @@
       <button id="downloadHtmlBtn" class="ctrl-btn primary" type="button">Download Standalone HTML</button>
     </div>
 
-    <p class="hint-text">Scroll / pinch to zoom deep into letters &bull; Drag to pan</p>
+    <p class="hint-text">Scroll / pinch to zoom deep into letters • Drag to pan</p>
   </aside>
 
-  <!-- Fallback Preview & Save Modal -->
-  <div id="saveModal" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
+  <div id="saveModal" role="dialog" aria-modal="true">
     <div class="save-modal-card">
       <div class="save-modal-head">
         <span id="saveModalTitle" class="save-modal-title">Save INTAL Portrait Picture</span>
-        <button id="closeSaveModalBtn" class="save-modal-close" type="button" aria-label="Close modal">&times;</button>
+        <button id="closeSaveModalBtn" class="save-modal-close" type="button">&times;</button>
       </div>
       <div class="save-preview-box">
-        <img id="exportPreviewImg" alt="Generated INTAL Typographic Portrait Preview" />
+        <img id="exportPreviewImg" alt="Generated portrait preview" />
       </div>
       <p class="save-modal-tip">
-        Long-press or right-click the picture above and choose <strong>Save Image As...</strong> (or <strong>Add to Photos</strong>) to save it directly, or copy it to your clipboard below.
+        Long-press or right-click the picture and choose Save Image As to save it.
       </p>
       <div class="save-modal-actions">
         <button id="copyImageBtn" class="modal-action-btn primary-light" type="button">Copy Picture to Clipboard</button>
@@ -583,11 +542,7 @@
 
   <script>
     (function () {
-      /**
-       * Self-contained typographic portrait generator matching the exact monochrome
-       * grayscale "INTALINTALINTAL..." aesthetic shown in the reference video.
-       */
-      const DEFAULT_IMAGE_PATH = "1000001718.jpg";
+      const DEFAULT_IMAGE_PATH = "";
 
       const stage = document.getElementById("stage");
       const artWrapper = document.getElementById("artWrapper");
@@ -623,22 +578,28 @@
       const directDataUrlLink = document.getElementById("directDataUrlLink");
       const toast = document.getElementById("toast");
 
-      // Embedded image data URI (automatically populated when source image loads so exported HTML is 100% offline)
       let embeddedDataURI = window.__EMBEDDED_PORTRAIT_DATA__ || "";
       let latestExportBlob = null;
       let latestExportDataUrl = "";
       let isExporting = false;
+
+      const state = {
+        word: "INTAL",
+        resolution: 240,
+        contrast: 1.35,
+        brightness: 1.05,
+        colorMode: "mono",
         scale: 1,
         panX: 0,
         panY: 0,
         sourceImg: null
       };
 
-      // Offscreen pixel sampler
       const sampleCanvas = document.createElement("canvas");
       const sampleCtx = sampleCanvas.getContext("2d", { willReadFrequently: true });
 
       let toastTimer = null;
+
       function showToast(msg) {
         toast.textContent = msg;
         toast.classList.add("show");
@@ -646,9 +607,6 @@
         toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
       }
 
-      /**
-       * Builds a synthesized portrait fallback if an image cannot be loaded
-       */
       function buildFallbackPortrait() {
         const fb = document.createElement("canvas");
         fb.width = 900;
@@ -675,30 +633,26 @@
         return fb;
       }
 
-      /**
-       * Captures a clean data URI from a loaded image when possible for offline standalone HTML export
-       */
       function captureEmbeddedDataURI(img) {
         try {
           const w = img.naturalWidth || img.width;
           const h = img.naturalHeight || img.height;
           if (!w || !h) return;
+
           const maxDim = 1200;
           const scale = Math.min(1, maxDim / Math.max(w, h));
           const temp = document.createElement("canvas");
           temp.width = Math.max(1, Math.round(w * scale));
           temp.height = Math.max(1, Math.round(h * scale));
+
           const tctx = temp.getContext("2d");
           tctx.drawImage(img, 0, 0, temp.width, temp.height);
           embeddedDataURI = temp.toDataURL("image/jpeg", 0.88);
         } catch (_err) {
-          // Keep existing embeddedDataURI if source is cross-origin without CORS headers
+          // Keep existing embedded image data.
         }
       }
 
-      /**
-       * Renders typographic art onto any target canvas at a chosen output width (default 2400px)
-       */
       function renderTypographicToCanvas(targetCanvas, targetOutW = 2400) {
         const img = state.sourceImg || buildFallbackPortrait();
         const tctx = targetCanvas.getContext("2d", { alpha: false });
@@ -721,7 +675,7 @@
 
         const cellW = targetOutW / width;
         const fontSize = cellW / charAspect;
-        const cellH = fontSize * 1.0;
+        const cellH = fontSize;
 
         const outW = Math.max(1, Math.round(width * cellW));
         const outH = Math.max(1, Math.round(height * cellH));
@@ -778,51 +732,48 @@
         }
       }
 
-      /**
-       * Core Typographic Art Renderer for the main stage canvas
-       */
       function toTextArt() {
         if (!state.sourceImg) return;
         renderTypographicToCanvas(artCanvas, 2400);
       }
 
-      /**
-       * Loads an image source safely with CORS enabled so canvas export never taints
-       */
       function loadSource(src) {
         const img = new Image();
         img.crossOrigin = "anonymous";
+
         img.onload = () => {
           state.sourceImg = img;
           captureEmbeddedDataURI(img);
           toTextArt();
         };
+
         img.onerror = () => {
-          // Retry without crossOrigin if a local/relative path rejects CORS header
           if (img.crossOrigin) {
             const retryImg = new Image();
+
             retryImg.onload = () => {
               state.sourceImg = retryImg;
               toTextArt();
             };
+
             retryImg.onerror = () => {
               state.sourceImg = buildFallbackPortrait();
               toTextArt();
             };
+
             retryImg.src = src;
           } else {
             state.sourceImg = buildFallbackPortrait();
             toTextArt();
           }
         };
+
         img.src = src;
       }
-
-      /**
-       * Smooth Zoom & Pan Controls (Mouse Wheel, Touch Pinch, Drag, & Double-Click)
-       */
+      
       function applyTransform() {
-        artWrapper.style.transform = `translate3d(${state.panX}px, ${state.panY}px, 0) scale(${state.scale})`;
+        artWrapper.style.transform =
+          `translate3d(${state.panX}px, ${state.panY}px, 0) scale(${state.scale})`;
         zoomBadge.textContent = `${Math.round(state.scale * 100)}%`;
       }
 
@@ -848,14 +799,12 @@
         applyTransform();
       }
 
-      // Mouse wheel zoom
       stage.addEventListener("wheel", (e) => {
         e.preventDefault();
         const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
         zoomAt(factor, e.clientX, e.clientY);
       }, { passive: false });
 
-      // Double-click toggles deep letter inspection zoom (3.8x) vs Fit Screen (1x)
       stage.addEventListener("dblclick", (e) => {
         if (state.scale > 1.2) {
           resetView();
@@ -864,7 +813,6 @@
         }
       });
 
-      // Mouse drag pan
       let isDragging = false;
       let startX = 0;
       let startY = 0;
@@ -887,9 +835,7 @@
         isDragging = false;
       });
 
-      // Touch pinch-to-zoom & single-finger pan
       let lastTouchDist = 0;
-      let lastTouchMid = null;
 
       stage.addEventListener("touchstart", (e) => {
         if (e.touches.length === 1) {
@@ -901,15 +847,12 @@
           const dx = e.touches[0].clientX - e.touches[1].clientX;
           const dy = e.touches[0].clientY - e.touches[1].clientY;
           lastTouchDist = Math.hypot(dx, dy);
-          lastTouchMid = {
-            x: (e.touches[0].clientX + e.touches[1].clientX) / 2,
-            y: (e.touches[0].clientY + e.touches[1].clientY) / 2
-          };
         }
       }, { passive: false });
 
       stage.addEventListener("touchmove", (e) => {
         e.preventDefault();
+
         if (e.touches.length === 1 && isDragging) {
           state.panX = e.touches[0].clientX - startX;
           state.panY = e.touches[0].clientY - startY;
@@ -918,13 +861,11 @@
           const dx = e.touches[0].clientX - e.touches[1].clientX;
           const dy = e.touches[0].clientY - e.touches[1].clientY;
           const dist = Math.hypot(dx, dy);
-          const mid = {
-            x: (e.touches[0].clientX + e.touches[1].clientX) / 2,
-            y: (e.touches[0].clientY + e.touches[1].clientY) / 2
-          };
-          zoomAt(dist / lastTouchDist, mid.x, mid.y);
+          const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+          const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+
+          zoomAt(dist / lastTouchDist, midX, midY);
           lastTouchDist = dist;
-          lastTouchMid = mid;
         }
       }, { passive: false });
 
@@ -933,7 +874,6 @@
         lastTouchDist = 0;
       });
 
-      // Control Drawer Toggle
       function toggleDrawer() {
         const open = controlDrawer.classList.toggle("open");
         gearTrigger.classList.toggle("active", open);
@@ -944,25 +884,28 @@
       }
 
       closeSaveModalBtn.addEventListener("click", closeSaveModal);
+
       saveModal.addEventListener("click", (e) => {
         if (e.target === saveModal) closeSaveModal();
       });
 
       gearTrigger.addEventListener("click", toggleDrawer);
+
       window.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && saveModal.classList.contains("open")) {
           closeSaveModal();
           return;
         }
+
         if (document.activeElement === textInput) return;
         if (e.key === "h" || e.key === "H") toggleDrawer();
         if (e.key === "0") resetView();
       });
 
-      // Live Studio Inputs
       textInput.addEventListener("input", () => {
         state.word = textInput.value || "INTAL";
-        charPreview.textContent = (state.word.replace(/\s+/g, "").toUpperCase() || "INTAL").slice(0, 12);
+        charPreview.textContent =
+          (state.word.replace(/\s+/g, "").toUpperCase() || "INTAL").slice(0, 12);
         toTextArt();
       });
 
@@ -1006,19 +949,23 @@
       photoPicker.addEventListener("change", (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
+
         const reader = new FileReader();
+
         reader.onload = (ev) => {
           embeddedDataURI = ev.target.result;
           loadSource(ev.target.result);
           resetView();
           showToast("Photo updated!");
         };
+
         reader.readAsDataURL(file);
       });
 
       function setDownloadButtonState(label, mode = "idle") {
         downloadBtnText.textContent = label;
         downloadBtn.classList.remove("saved");
+
         if (mode === "success") {
           downloadBtn.classList.add("saved");
         }
@@ -1031,42 +978,53 @@
         directDataUrlLink.href = dataUrl;
         directDataUrlLink.download = fileName;
         saveModal.classList.add("open");
-        setDownloadButtonState("Preview Ready", "idle");
-        showToast("Save preview opened — long-press or right-click to save picture.");
+        setDownloadButtonState("Preview Ready");
+        showToast("Save preview opened. Long-press the picture to save.");
       }
 
       copyImageBtn.addEventListener("click", async () => {
         try {
           if (navigator.clipboard && window.ClipboardItem) {
             let blobToCopy = latestExportBlob;
+
             if (!blobToCopy && latestExportDataUrl) {
               const res = await fetch(latestExportDataUrl);
               blobToCopy = await res.blob();
             }
+
             if (blobToCopy) {
               await navigator.clipboard.write([
-                new ClipboardItem({ [blobToCopy.type || "image/png"]: blobToCopy })
+                new ClipboardItem({
+                  [blobToCopy.type || "image/png"]: blobToCopy
+                })
               ]);
+
               showToast("Picture copied to clipboard!");
               return;
             }
           }
-          showToast("Long-press or right-click the picture above to save.");
+
+          showToast("Long-press the preview picture to save.");
         } catch (_err) {
-          showToast("Clipboard blocked — long-press or right-click the picture to save.");
+          showToast("Clipboard blocked. Long-press the picture to save.");
         }
       });
 
-      /**
-       * Reliable Export Engine: renders a fresh 2400px-wide canvas from active source & settings
-       * and handles blob downloads, data-URL fallback, and a save preview modal cleanly.
-       */
       async function exportPortraitImage() {
         if (isExporting) return;
-        isExporting = true;
-        setDownloadButtonState("Generating...", "idle");
 
-        const rawWord = (state.word || "INTAL").replace(/[^a-zA-Z0-9]/g, "").toUpperCase() || "INTAL";
+        if (!state.sourceImg) {
+          state.sourceImg = buildFallbackPortrait();
+          toTextArt();
+        }
+
+        isExporting = true;
+        setDownloadButtonState("Generating...");
+
+        const rawWord = (state.word || "INTAL")
+          .replace(/[^a-zA-Z0-9]/g, "")
+          .toUpperCase() || "INTAL";
+
         const fileName = `${rawWord}-portrait.png`;
 
         const triggerAnchorDownload = (href, shouldRevoke) => {
@@ -1077,6 +1035,7 @@
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
+
           if (shouldRevoke) {
             setTimeout(() => URL.revokeObjectURL(href), 2500);
           }
@@ -1085,8 +1044,11 @@
         const finishSuccess = () => {
           setDownloadButtonState("Downloaded!", "success");
           showToast(`Downloaded ${fileName}`);
+
           setTimeout(() => {
-            if (!isExporting) setDownloadButtonState("Download Picture", "idle");
+            if (!isExporting) {
+              setDownloadButtonState("Download Picture");
+            }
           }, 2400);
         };
 
@@ -1095,6 +1057,7 @@
           renderTypographicToCanvas(exportCanvas, 2400);
 
           let dataUrl = "";
+
           try {
             dataUrl = exportCanvas.toDataURL("image/png");
           } catch (_dataUrlErr) {
@@ -1103,6 +1066,7 @@
 
           const blob = await new Promise((resolve) => {
             if (!exportCanvas.toBlob) return resolve(null);
+
             try {
               exportCanvas.toBlob((b) => resolve(b), "image/png");
             } catch (_blobErr) {
@@ -1121,15 +1085,19 @@
             triggerAnchorDownload(dataUrl, false);
             finishSuccess();
           } else {
-            openFallbackSaveModal(artCanvas.toDataURL("image/png"), null, fileName);
+            openFallbackSaveModal(
+              artCanvas.toDataURL("image/png"),
+              null,
+              fileName
+            );
           }
         } catch (_err) {
           try {
             const fallbackUrl = artCanvas.toDataURL("image/png");
             openFallbackSaveModal(fallbackUrl, null, fileName);
           } catch (_modalErr) {
-            setDownloadButtonState("Download Picture", "idle");
-            showToast("Unable to generate image file in this browser context.");
+            setDownloadButtonState("Download Picture");
+            showToast("Unable to generate image file in this browser.");
           }
         } finally {
           isExporting = false;
@@ -1139,32 +1107,53 @@
       downloadBtn.addEventListener("click", exportPortraitImage);
       downloadPngBtn.addEventListener("click", exportPortraitImage);
 
-      // Export 100% self-contained standalone .html file (shareable in chat/Messenger just like the video)
       downloadHtmlBtn.addEventListener("click", () => {
         try {
-          const slug = (state.word || "INTAL").replace(/[^a-zA-Z0-9]/g, "").toLowerCase() || "intal";
-          const rawHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-          const injectedScript = `<script>window.__EMBEDDED_PORTRAIT_DATA__=${JSON.stringify(embeddedDataURI)};<\/script>`;
-          const standaloneHtml = rawHtml.replace("</head>", `${injectedScript}\n</head>`);
+          const slug = (state.word || "INTAL")
+            .replace(/[^a-zA-Z0-9]/g, "")
+            .toLowerCase() || "intal";
 
-          const blob = new Blob([standaloneHtml], { type: "text/html;charset=utf-8" });
+          const rawHtml = "<!DOCTYPE html>\n" +
+            document.documentElement.outerHTML;
+
+          const injectedScript =
+            `<script>window.__EMBEDDED_PORTRAIT_DATA__=${JSON.stringify(embeddedDataURI)};<\/script>`;
+
+          const standaloneHtml =
+            rawHtml.replace("</head>", `${injectedScript}\n</head>`);
+
+          const blob = new Blob([standaloneHtml], {
+            type: "text/html;charset=utf-8"
+          });
+
           const url = URL.createObjectURL(blob);
           const link = document.createElement("a");
+
           link.href = url;
           link.download = `${slug}-art.html`;
+
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
+
           setTimeout(() => URL.revokeObjectURL(url), 1500);
           showToast(`Downloaded ${slug}-art.html`);
-        } catch (err) {
-          showToast("Standalone HTML exported.");
+        } catch (_err) {
+          showToast("Unable to export standalone HTML.");
         }
       });
 
-      // Initial render on load
       window.addEventListener("load", () => {
-        loadSource(embeddedDataURI || DEFAULT_IMAGE_PATH);
+        if (embeddedDataURI) {
+          loadSource(embeddedDataURI);
+        } else if (DEFAULT_IMAGE_PATH) {
+          loadSource(DEFAULT_IMAGE_PATH);
+        } else {
+          state.sourceImg = buildFallbackPortrait();
+          toTextArt();
+        }
+
+        applyTransform();
       });
     })();
   </script>
